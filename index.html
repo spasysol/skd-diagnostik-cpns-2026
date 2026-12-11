@@ -91,6 +91,7 @@ function renderStart(){
   <p>Target latihan: <b>TWK &ge;70 &middot; TIU &ge;74 &middot; TKP &ge;84</b>. Hasilnya langsung keluar di halaman ini: skor per subtes, estimasi skor SKD penuh (dari 550), 5 topik terlemah, dan pembahasan soal yang salah.</p>
   <p class="muted">Jangan kosongkan soal apa pun &mdash; di CAT tidak ada pengurangan nilai. Kerjakan jujur, kunci jawaban tidak ditampilkan sebelum lo submit.</p>
   <button class="btn" onclick="startQuiz()">Mulai &mdash; 55 menit</button>
+  <a class="btn ghost" href="latihan-5-topik-lemah.html" style="text-decoration:none;text-align:center">Latihan 5 Topik Lemah (50 soal, 46 menit)</a>
   ${last?`<button class="btn ghost" onclick="showResult()">Lihat hasil terakhir lo</button><p class="small">Hasil terakhir: ${esc(last.summaryLine||"")}</p>`:""}
   </div>
   <div class="card"><h2>Kenapa 55 menit?</h2><p class="muted">Diagnostik ini pemetaan, bukan simulasi CAT penuh 110 soal. Soal figural bergambar (penalaran matriks) belum masuk di sini &mdash; TIU memakai silogisme, induktif, analitis, numerik, dan deret. Simulasi penuh disiapkan terpisah.</p></div>`;

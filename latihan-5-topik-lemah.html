@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan 5 Topik Lemah — SKD CPNS 2026</title>
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+--orange:#ea580c;--orange-d:#c2410c;--green:#15803d;--red:#b91c1c;--soft:#f8fafc}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+.card{background:var(--card);border-radius:16px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}
+p{line-height:1.55;margin:8px 0}.muted{color:var(--muted);font-size:14px}
+.badge{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;background:var(--orange);color:#fff;margin-top:12px;text-align:center;text-decoration:none}
+.btn:hover{background:var(--orange-d)}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.timer{position:sticky;top:0;z-index:10;background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.timer b{font-size:22px;font-variant-numeric:tabular-nums}.timer.low b{color:#fca5a5}
+.prog{height:8px;background:#334155;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--orange);width:0%}
+.q{margin-bottom:22px}.q .stem{font-weight:600;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:15px;line-height:1.45;cursor:pointer}
+.opt.sel{border-color:var(--orange);background:#fff7ed}.opt b{margin-right:6px}
+.sec{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:26px 0 4px}
+.score{font-size:44px;font-weight:800;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.wrong{border-left:4px solid var(--red);padding:10px 12px;background:#fef2f2;border-radius:8px;margin-bottom:10px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = {"topics": ["Bahasa Indonesia", "Silogisme", "Empat konsensus kebangsaan", "Analitis", "Numerik"], "questions": [{"n": 1, "topic": "Bahasa Indonesia", "stem": "Kata baku yang benar di antara pilihan berikut adalah…", "options": {"A": "apotek", "B": "resiko", "C": "ijin", "D": "praktek", "E": "aktifitas"}, "correct": "A", "expl": "Kata baku: izin, praktik, apotek, aktivitas, risiko."}, {"n": 2, "topic": "Bahasa Indonesia", "stem": "Kalimat efektif yang benar adalah…", "options": {"A": "Buku itu saya sudah baca pada kemarin hari.", "B": "Para siswa-siswa harus belajar dengan tekun.", "C": "Siswa harus belajar dengan tekun agar lulus ujian.", "D": "Ia adalah merupakan siswa yang rajin.", "E": "Demi untuk lulus, siswa harus belajar."}, "correct": "C", "expl": "Kalimat efektif tidak boros kata dan strukturnya jelas."}, {"n": 3, "topic": "Bahasa Indonesia", "stem": "Menanam pohon di halaman sekolah membuat udara lebih sejuk. Pohon juga menjadi tempat berteduh dan membantu mengurangi debu. Karena itu, sekolah mengajak siswa merawat tanaman di halaman. Ide pokok paragraf tersebut adalah…", "options": {"A": "Siswa harus berteduh di bawah pohon.", "B": "Sekolah mengajak siswa bermain di halaman.", "C": "Debu di halaman sekolah sangat banyak.", "D": "Udara sejuk hanya ada di pagi hari.", "E": "Manfaat menanam pohon di halaman sekolah."}, "correct": "E", "expl": "Seluruh kalimat menjelaskan manfaat pohon di halaman sekolah."}, {"n": 4, "topic": "Bahasa Indonesia", "stem": "Penulisan kata depan “di” yang benar terdapat pada…", "options": {"A": "dibawah", "B": "diatas", "C": "dirumah", "D": "diantara", "E": "di rumah"}, "correct": "E", "expl": "Kata depan di ditulis terpisah: di rumah, di antara, di bawah, di atas."}, {"n": 5, "topic": "Bahasa Indonesia", "stem": "Penulisan kata yang baku adalah…", "options": {"A": "ijin", "B": "praktek", "C": "sistem", "D": "sistim", "E": "apotik"}, "correct": "C", "expl": "Bentuk baku: sistem, apotek, izin, praktik."}, {"n": 6, "topic": "Bahasa Indonesia", "stem": "Sampah menumpuk di selokan. Air tidak mengalir dan bau menyengat tercium di mana-mana. Oleh karena itu, warga harus menjaga kebersihan lingkungan. Kalimat utama paragraf tersebut adalah…", "options": {"A": "Bau menyengat tercium di mana-mana.", "B": "Air tidak mengalir.", "C": "Selokan harus dibersihkan setiap hari.", "D": "Warga harus menjaga kebersihan lingkungan.", "E": "Sampah menumpuk di selokan."}, "correct": "D", "expl": "Paragraf induktif: kalimat utama di akhir sebagai kesimpulan."}, {"n": 7, "topic": "Bahasa Indonesia", "stem": "Penggunaan huruf kapital yang benar terdapat pada kalimat…", "options": {"A": "bahasa Indonesia adalah bahasa nasional.", "B": "Gunung semeru adalah gunung tertinggi di Jawa.", "C": "Ia membaca buku di Perpustakaan sekolah.", "D": "Presiden menyampaikan pidato di Istana Negara.", "E": "Saya pergi ke jakarta kemarin."}, "correct": "D", "expl": "Nama jabatan dan nama tempat khusus diawali huruf kapital."}, {"n": 8, "topic": "Bahasa Indonesia", "stem": "Penulisan kalimat langsung yang benar adalah…", "options": {"A": "Ibu berkata: jangan lupa belajar.", "B": "Ibu berkata “Jangan lupa belajar”.", "C": "Ibu berkata, Jangan lupa belajar.", "D": "Ibu berkata, “Jangan lupa belajar.”", "E": "“Ibu berkata, jangan lupa belajar.”"}, "correct": "D", "expl": "Kalimat langsung diapit tanda petik dan didahului koma."}, {"n": 9, "topic": "Bahasa Indonesia", "stem": "Kata yang TIDAK baku di antara pilihan berikut adalah…", "options": {"A": "kualitas", "B": "kuantitas", "C": "aktivitas", "D": "kwalitas", "E": "kreatif"}, "correct": "D", "expl": "Bentuk baku adalah kualitas, bukan kwalitas."}, {"n": 10, "topic": "Bahasa Indonesia", "stem": "Membaca buku setiap hari menambah wawasan. Selain itu, membaca melatih konsentrasi dan memperkaya kosakata. Kesimpulan yang tepat dari teks tersebut adalah…", "options": {"A": "Membaca bermanfaat bagi wawasan, konsentrasi, dan kosakata.", "B": "Wawasan tidak bertambah tanpa membaca.", "C": "Konsentrasi hanya dilatih dengan membaca.", "D": "Membaca hanya menambah kosakata.", "E": "Kosakata lebih penting daripada wawasan."}, "correct": "A", "expl": "Kesimpulan merangkum semua manfaat yang disebutkan teks."}, {"n": 11, "topic": "Silogisme", "stem": "Semua pegawai wajib memakai seragam. Andi adalah pegawai. Kesimpulan yang sah adalah…", "options": {"A": "Andi bukan pegawai jika tidak memakai seragam.", "B": "Semua orang wajib memakai seragam.", "C": "Andi wajib memakai seragam.", "D": "Tidak dapat disimpulkan apa pun.", "E": "Andi boleh tidak memakai seragam."}, "correct": "C", "expl": "Andi termasuk pegawai, jadi aturan untuk semua pegawai berlaku untuk Andi."}, {"n": 12, "topic": "Silogisme", "stem": "Tidak ada burung yang menyusui anaknya. Merpati adalah burung. Kesimpulan yang sah adalah…", "options": {"A": "Merpati mungkin menyusui anaknya.", "B": "Semua yang tidak menyusui adalah burung.", "C": "Merpati menyusui anaknya.", "D": "Merpati bukan burung.", "E": "Merpati tidak menyusui anaknya."}, "correct": "E", "expl": "Merpati termasuk burung, dan tidak ada burung yang menyusui."}, {"n": 13, "topic": "Silogisme", "stem": "Sebagian siswa suka matematika. Semua yang suka matematika suka logika. Kesimpulan yang sah adalah…", "options": {"A": "Sebagian siswa suka logika.", "B": "Tidak ada siswa yang suka logika.", "C": "Semua yang suka logika adalah siswa.", "D": "Semua siswa suka logika.", "E": "Sebagian siswa tidak suka matematika dan logika."}, "correct": "A", "expl": "Siswa yang suka matematika pasti suka logika, jadi sebagian siswa suka logika."}, {"n": 14, "topic": "Silogisme", "stem": "Jika hujan, jalan menjadi basah. Jalan tidak basah. Kesimpulan yang sah adalah…", "options": {"A": "Tidak dapat disimpulkan apa pun.", "B": "Tidak hujan.", "C": "Jalan akan basah nanti.", "D": "Hujan tidak membuat jalan basah.", "E": "Hujan turun deras."}, "correct": "B", "expl": "Modus tollens: jika P maka Q, Q tidak terjadi, maka P tidak terjadi."}, {"n": 15, "topic": "Silogisme", "stem": "Semua dokter adalah sarjana. Sebagian sarjana adalah guru. Kesimpulan yang sah adalah…", "options": {"A": "Semua dokter adalah guru.", "B": "Tidak dapat disimpulkan apakah ada dokter yang menjadi guru.", "C": "Semua guru adalah dokter.", "D": "Sebagian dokter adalah guru.", "E": "Tidak ada dokter yang menjadi guru."}, "correct": "B", "expl": "Sarjana yang guru belum tentu dokter; premis tidak menjamin hubungan dokter-guru."}, {"n": 16, "topic": "Silogisme", "stem": "Semua A adalah B. Semua B adalah C. Kesimpulan yang sah adalah…", "options": {"A": "Tidak ada A yang C.", "B": "Sebagian A bukan C.", "C": "Sebagian C adalah B, tetapi A tidak berhubungan dengan C.", "D": "Semua C adalah A.", "E": "Semua A adalah C."}, "correct": "E", "expl": "Rantai semua: A masuk B, B masuk C, jadi A masuk C."}, {"n": 17, "topic": "Silogisme", "stem": "Tidak ada mahasiswa yang malas. Budi adalah mahasiswa. Kesimpulan yang sah adalah…", "options": {"A": "Budi tidak malas.", "B": "Budi bukan mahasiswa.", "C": "Semua orang tidak malas.", "D": "Budi mungkin malas.", "E": "Budi malas."}, "correct": "A", "expl": "Budi termasuk mahasiswa, dan tidak ada mahasiswa yang malas."}, {"n": 18, "topic": "Silogisme", "stem": "Jika belajar tekun, maka lulus ujian. Rina lulus ujian. Kesimpulan yang sah adalah…", "options": {"A": "Rina tidak belajar tekun.", "B": "Rina pasti belajar tekun.", "C": "Tidak dapat disimpulkan Rina belajar tekun.", "D": "Rina lulus karena belajar tekun.", "E": "Semua yang lulus belajar tekun."}, "correct": "C", "expl": "Lulus bisa karena sebab lain; membenarkan akibat tidak membuktikan sebab."}, {"n": 19, "topic": "Silogisme", "stem": "Sebagian petani menanam padi. Semua penanam padi membutuhkan air. Kesimpulan yang sah adalah…", "options": {"A": "Tidak ada petani yang membutuhkan air.", "B": "Petani padi tidak membutuhkan air.", "C": "Semua petani membutuhkan air.", "D": "Semua yang membutuhkan air adalah petani.", "E": "Sebagian petani membutuhkan air."}, "correct": "E", "expl": "Petani penanam padi termasuk penanam padi, jadi mereka membutuhkan air."}, {"n": 20, "topic": "Silogisme", "stem": "Semua karyawan perusahaan X mendapat BPJS. Dedi tidak mendapat BPJS. Kesimpulan yang sah adalah…", "options": {"A": "Tidak dapat disimpulkan apa pun.", "B": "Dedi karyawan perusahaan X.", "C": "Semua karyawan mendapat BPJS.", "D": "Dedi bukan karyawan perusahaan X.", "E": "Dedi akan mendapat BPJS nanti."}, "correct": "D", "expl": "Jika Dedi karyawan X, ia pasti mendapat BPJS. Karena tidak, ia bukan karyawan X."}, {"n": 21, "topic": "Empat konsensus kebangsaan", "stem": "Pancasila sebagai dasar negara tercantum dalam Pembukaan UUD 1945 alinea ke…", "options": {"A": "kedua", "B": "pertama", "C": "keempat", "D": "kelima", "E": "ketiga"}, "correct": "C", "expl": "Rumusan Pancasila terdapat pada alinea keempat Pembukaan UUD 1945."}, {"n": 22, "topic": "Empat konsensus kebangsaan", "stem": "Pasal 33 ayat (1) UUD 1945 menyatakan perekonomian disusun sebagai usaha bersama berdasar atas asas…", "options": {"A": "kekeluargaan", "B": "monopoli negara", "C": "persaingan bebas", "D": "keuntungan pribadi", "E": "pasar bebas"}, "correct": "A", "expl": "Bunyi Pasal 33 ayat (1): berdasar atas asas kekeluargaan."}, {"n": 23, "topic": "Empat konsensus kebangsaan", "stem": "Negara Indonesia ialah negara kesatuan yang berbentuk republik. Hal ini diatur dalam UUD 1945 Pasal…", "options": {"A": "4 ayat (1)", "B": "1 ayat (2)", "C": "2 ayat (1)", "D": "37 ayat (1)", "E": "1 ayat (1)"}, "correct": "E", "expl": "Pasal 1 ayat (1) UUD 1945."}, {"n": 24, "topic": "Empat konsensus kebangsaan", "stem": "Semboyan Bhinneka Tunggal Ika tertulis pada pita yang dicengkeram oleh…", "options": {"A": "pohon beringin", "B": "kepala banteng", "C": "padi dan kapas", "D": "Garuda Pancasila", "E": "rantai emas"}, "correct": "D", "expl": "Semboyan itu ada pada pita di cengkeraman Garuda Pancasila."}, {"n": 25, "topic": "Empat konsensus kebangsaan", "stem": "Lambang sila ketiga Pancasila, Persatuan Indonesia, adalah…", "options": {"A": "bintang", "B": "kepala banteng", "C": "rantai", "D": "pohon beringin", "E": "padi dan kapas"}, "correct": "D", "expl": "Sila ketiga dilambangkan pohon beringin."}, {"n": 26, "topic": "Empat konsensus kebangsaan", "stem": "Kemerdekaan berserikat, berkumpul, dan mengeluarkan pendapat dijamin dalam UUD 1945 Pasal…", "options": {"A": "29 ayat (2)", "B": "31 ayat (1)", "C": "34 ayat (1)", "D": "27 ayat (1)", "E": "28E ayat (3)"}, "correct": "E", "expl": "Pasal 28E ayat (3) UUD 1945."}, {"n": 27, "topic": "Empat konsensus kebangsaan", "stem": "Perubahan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 dilakukan oleh…", "options": {"A": "Presiden", "B": "MPR", "C": "DPR", "D": "Mahkamah Agung", "E": "Mahkamah Konstitusi"}, "correct": "B", "expl": "Pasal 37 UUD 1945: perubahan UUD dilakukan MPR."}, {"n": 28, "topic": "Empat konsensus kebangsaan", "stem": "Lambang sila kelima Pancasila adalah padi dan kapas, yang melambangkan…", "options": {"A": "ketuhanan", "B": "keadilan sosial dan kemakmuran", "C": "kemanusiaan", "D": "musyawarah", "E": "persatuan"}, "correct": "B", "expl": "Padi dan kapas melambangkan keadilan sosial bagi seluruh rakyat Indonesia."}, {"n": 29, "topic": "Empat konsensus kebangsaan", "stem": "Setiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara. Hal ini diatur dalam UUD 1945 Pasal…", "options": {"A": "27 ayat (3)", "B": "33 ayat (3)", "C": "30 ayat (1)", "D": "29 ayat (1)", "E": "28A"}, "correct": "C", "expl": "Pasal 30 ayat (1) UUD 1945 tentang bela negara."}, {"n": 30, "topic": "Empat konsensus kebangsaan", "stem": "Sikap yang mencerminkan Bhinneka Tunggal Ika dalam kehidupan bermasyarakat adalah…", "options": {"A": "menolak keberagaman demi keseragaman", "B": "memaksakan budaya sendiri kepada kelompok lain", "C": "menghormati perbedaan suku dan agama demi persatuan", "D": "hanya bergaul dengan kelompok sendiri", "E": "menganggap budaya sendiri paling unggul"}, "correct": "C", "expl": "Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu jua."}, {"n": 31, "topic": "Analitis", "stem": "Nilai Ani lebih tinggi dari Budi. Nilai Budi lebih tinggi dari Citra. Nilai Citra lebih tinggi dari Dodi. Siapa pemilik nilai tertinggi kedua?", "options": {"A": "Dodi", "B": "Tidak dapat ditentukan", "C": "Citra", "D": "Budi", "E": "Ani"}, "correct": "D", "expl": "Urutan: Ani > Budi > Citra > Dodi. Kedua tertinggi adalah Budi."}, {"n": 32, "topic": "Analitis", "stem": "Lima orang piket Senin sampai Jumat, satu orang per hari. Andi piket Senin. Budi piket tepat setelah Andi. Dedi piket sebelum Citra. Eka piket Jumat. Urutan yang mungkin adalah…", "options": {"A": "Andi, Dedi, Budi, Citra, Eka", "B": "Andi, Budi, Citra, Dedi, Eka", "C": "Dedi, Andi, Budi, Citra, Eka", "D": "Budi, Andi, Dedi, Citra, Eka", "E": "Andi, Budi, Dedi, Citra, Eka"}, "correct": "E", "expl": "Andi Senin, Budi Selasa, Eka Jumat, Dedi sebelum Citra: Andi, Budi, Dedi, Citra, Eka."}, {"n": 33, "topic": "Analitis", "stem": "Tiga buku disusun berderet: buku merah di kiri buku biru, buku hijau di kanan buku biru. Urutan dari kiri ke kanan adalah…", "options": {"A": "biru, hijau, merah", "B": "hijau, biru, merah", "C": "merah, biru, hijau", "D": "merah, hijau, biru", "E": "biru, merah, hijau"}, "correct": "C", "expl": "Merah kiri biru, hijau kanan biru: merah, biru, hijau."}, {"n": 34, "topic": "Analitis", "stem": "Rina lebih tinggi dari Sari. Sari lebih tinggi dari Tania. Tania lebih tinggi dari Uci. Siapa yang paling tinggi?", "options": {"A": "Sari", "B": "Tidak dapat ditentukan", "C": "Rina", "D": "Tania", "E": "Uci"}, "correct": "C", "expl": "Urutan tinggi: Rina > Sari > Tania > Uci."}, {"n": 35, "topic": "Analitis", "stem": "Ayah lebih tua dari Ibu. Ibu lebih tua dari Kakak. Kakak lebih tua dari Adik. Pernyataan yang pasti benar adalah…", "options": {"A": "Adik lebih tua dari Ibu.", "B": "Adik paling tua kedua.", "C": "Kakak lebih tua dari Ayah.", "D": "Ibu lebih tua dari Adik.", "E": "Ayah lebih muda dari Kakak."}, "correct": "D", "expl": "Rantai umur: Ayah > Ibu > Kakak > Adik, jadi Ibu lebih tua dari Adik."}, {"n": 36, "topic": "Analitis", "stem": "Dalam lomba lari, Fajar finis sebelum Gita. Gita finis sebelum Hadi. Hadi finis sebelum Iwan. Siapa yang finis terakhir?", "options": {"A": "Tidak dapat ditentukan", "B": "Hadi", "C": "Gita", "D": "Iwan", "E": "Fajar"}, "correct": "D", "expl": "Urutan finis: Fajar, Gita, Hadi, Iwan. Terakhir Iwan."}, {"n": 37, "topic": "Analitis", "stem": "Empat siswa antre: Joko di depan Kiki, Kiki di depan Lala, Lala di depan Made. Siapa yang berada di urutan ketiga?", "options": {"A": "Tidak dapat ditentukan", "B": "Joko", "C": "Made", "D": "Kiki", "E": "Lala"}, "correct": "E", "expl": "Urutan antre: Joko, Kiki, Lala, Made. Ketiga adalah Lala."}, {"n": 38, "topic": "Analitis", "stem": "Harga tas A lebih mahal dari tas B. Harga tas B lebih mahal dari tas C. Tas D paling murah. Tas termurah kedua adalah…", "options": {"A": "tas B", "B": "tas D", "C": "tidak dapat ditentukan", "D": "tas A", "E": "tas C"}, "correct": "E", "expl": "Urutan mahal ke murah: A > B > C > D. Termurah kedua adalah C."}, {"n": 39, "topic": "Analitis", "stem": "Di sebuah kelas, nilai Matematika Sinta lebih tinggi dari Rudi, tetapi lebih rendah dari Dewi. Nilai Dewi lebih rendah dari Agus. Urutan nilai dari tertinggi adalah…", "options": {"A": "Agus, Dewi, Sinta, Rudi", "B": "Rudi, Sinta, Dewi, Agus", "C": "Dewi, Agus, Sinta, Rudi", "D": "Agus, Sinta, Dewi, Rudi", "E": "Sinta, Dewi, Agus, Rudi"}, "correct": "A", "expl": "Agus > Dewi > Sinta > Rudi."}, {"n": 40, "topic": "Analitis", "stem": "Lima kursi berderet nomor 1 sampai 5 dari kiri. Ani duduk di kursi 3. Budi duduk tepat di kiri Ani. Citra duduk di kursi paling kanan. Budi duduk di kursi nomor…", "options": {"A": "5", "B": "2", "C": "4", "D": "1", "E": "3"}, "correct": "B", "expl": "Tepat di kiri kursi 3 adalah kursi 2."}, {"n": 41, "topic": "Numerik", "stem": "Sebuah baju berharga Rp150.000 mendapat diskon 20%. Harga setelah diskon adalah…", "options": {"A": "Rp110.000", "B": "Rp100.000", "C": "Rp130.000", "D": "Rp120.000", "E": "Rp140.000"}, "correct": "D", "expl": "Diskon 20% x 150.000 = 30.000. Harga bayar 150.000-30.000=120.000."}, {"n": 42, "topic": "Numerik", "stem": "Harga naik dari Rp80.000 menjadi Rp100.000. Persentase kenaikannya adalah…", "options": {"A": "10%", "B": "30%", "C": "40%", "D": "25%", "E": "20%"}, "correct": "D", "expl": "Naik 20.000 dari 80.000 = 20.000/80.000 = 25%."}, {"n": 43, "topic": "Numerik", "stem": "Perbandingan uang A : B : C = 2 : 3 : 5. Jumlah uang mereka Rp100.000. Uang C adalah…", "options": {"A": "Rp60.000", "B": "Rp20.000", "C": "Rp30.000", "D": "Rp40.000", "E": "Rp50.000"}, "correct": "E", "expl": "Total bagian 10, C = 5/10 x 100.000 = 50.000."}, {"n": 44, "topic": "Numerik", "stem": "Mobil berjalan 60 km/jam selama 4,5 jam. Jarak yang ditempuh adalah…", "options": {"A": "250 km", "B": "280 km", "C": "240 km", "D": "270 km", "E": "260 km"}, "correct": "D", "expl": "Jarak = 60 x 4,5 = 270 km."}, {"n": 45, "topic": "Numerik", "stem": "Nilai ulangan: 70, 80, 90, 60. Rata-rata nilai tersebut adalah…", "options": {"A": "70", "B": "75", "C": "90", "D": "85", "E": "80"}, "correct": "B", "expl": "Jumlah 300 dibagi 4 = 75."}, {"n": 46, "topic": "Numerik", "stem": "Pekerjaan selesai oleh A dalam 6 hari dan oleh B dalam 3 hari. Jika dikerjakan bersama, pekerjaan selesai dalam…", "options": {"A": "3 hari", "B": "2 hari", "C": "1,5 hari", "D": "1 hari", "E": "2,5 hari"}, "correct": "B", "expl": "Kecepatan bersama 1/6+1/3=1/2 pekerjaan per hari, selesai 2 hari."}, {"n": 47, "topic": "Numerik", "stem": "Umur ayah 4 kali umur anak. Jumlah umur mereka 50 tahun. Umur anak adalah…", "options": {"A": "20 tahun", "B": "15 tahun", "C": "12 tahun", "D": "8 tahun", "E": "10 tahun"}, "correct": "E", "expl": "Anak x, ayah 4x, 5x=50, x=10."}, {"n": 48, "topic": "Numerik", "stem": "125% dari 64 adalah…", "options": {"A": "64", "B": "72", "C": "80", "D": "88", "E": "96"}, "correct": "C", "expl": "1,25 x 64 = 80."}, {"n": 49, "topic": "Numerik", "stem": "Pedagang membeli barang Rp80.000 dan menjualnya Rp100.000. Persentase keuntungannya adalah…", "options": {"A": "20%", "B": "15%", "C": "30%", "D": "40%", "E": "25%"}, "correct": "E", "expl": "Untung 20.000 dari modal 80.000 = 25%."}, {"n": 50, "topic": "Numerik", "stem": "Hasil dari 3/4 + 1/2 adalah…", "options": {"A": "1,75", "B": "1", "C": "2", "D": "1,5", "E": "1,25"}, "correct": "E", "expl": "3/4 + 2/4 = 5/4 = 1,25."}]};
+const TOTAL_TIME = 46*60;
+let answers={}, startedAt=null, remaining=TOTAL_TIME, timerId=null, submitted=false, result=null;
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+
+function scoreAll(){
+  const per={}; let total=0, correct=0;
+  for(const t of DATA.topics) per[t]={correct:0,score:0,max:50};
+  for(const q of DATA.questions){
+    if(answers[q.n]===q.correct){ per[q.topic].correct++; per[q.topic].score+=5; total+=5; correct++; }
+  }
+  return {per,total,correct};
+}
+function renderStart(){
+  const last=JSON.parse(localStorage.getItem("skd-latihan5-result")||"null");
+  $("#app").innerHTML=`
+  <div class="card"><span class="badge">Latihan 5 Topik Lemah &middot; Hasil Diagnostik Minggu 1</span>
+  <h1>Latihan 5 Topik Lemah</h1>
+  <p>50 soal, 10 soal per topik: <b>Bahasa Indonesia, Silogisme, Empat konsensus kebangsaan, Analitis, Numerik</b> &mdash; lima topik terlemah lo di diagnostik (33%&ndash;50%).</p>
+  <p><b>Waktu: 46 menit</b> (ritme CAT, &asymp;55 detik per soal). Timer jalan pas lo tekan Mulai, otomatis terkirim saat waktu habis. Manfaatkan sisa waktu buat cek ulang, jangan buru-buru selesai.</p>
+  <p>Penilaian: benar = 5, salah/kosong = 0. Maks per topik 50, total 250. <b>Target: &ge;40 per topik (8 benar) dan total &ge;200.</b></p>
+  <p class="muted">Posisi jawaban benar sudah diacak &mdash; jangan andalkan pola huruf, andalkan cara mikirnya.</p>
+  <button class="btn" onclick="startQuiz()">Mulai &mdash; 46 menit</button>
+  ${last?`<button class="btn ghost" onclick="showResult()">Lihat hasil terakhir lo</button><p class="small">Hasil terakhir: ${esc(last.summaryLine||"")}</p>`:""}
+  <a class="btn ghost" href="./">Kembali ke Diagnostik Minggu 1</a>
+  </div>`;
+}
+function startQuiz(){
+  startedAt=Date.now(); remaining=TOTAL_TIME; answers={}; submitted=false;
+  renderQuiz();
+  timerId=setInterval(()=>{ remaining--; const el=$("#tleft"); if(el) el.textContent=fmt(remaining);
+    const bar=$("#tbar"); if(bar) bar.style.width=((TOTAL_TIME-remaining)/TOTAL_TIME*100)+"%";
+    if(remaining<=300) $("#timerbox")?.classList.add("low");
+    if(remaining<=0){ clearInterval(timerId); submitQuiz(true); }
+  },1000);
+}
+function renderQuiz(){
+  let h=`<div class="timer" id="timerbox"><span>Sisa waktu</span><b id="tleft">${fmt(remaining)}</b><span class="small" style="color:#cbd5e1" id="tcount"></span></div><div class="prog"><i id="tbar"></i></div>`;
+  let cur="";
+  for(const q of DATA.questions){
+    if(q.topic!==cur){ cur=q.topic; h+=`<div class="sec">${esc(cur)}</div>`; }
+    h+=`<div class="card q"><div class="stem">${q.n}. ${esc(q.stem)}</div>`;
+    for(const [k,v] of Object.entries(q.options))
+      h+=`<button class="opt ${answers[q.n]===k?"sel":""}" onclick="pick(${q.n},'${k}',this)"><b>${k}.</b>${esc(v)}</button>`;
+    h+=`</div>`;
+  }
+  h+=`<div class="card"><p id="unans"></p><button class="btn" onclick="submitQuiz(false)">Kirim jawaban &amp; lihat hasil</button>
+  <p class="small">Waktu pengerjaan dan skor per topik tercatat di halaman hasil &mdash; salin ringkasannya dan kirim ke Babu.</p></div>`;
+  $("#app").innerHTML=h; updateCount();
+}
+function pick(n,k,el){
+  answers[n]=k;
+  el.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+  el.classList.add("sel");
+  localStorage.setItem("skd-latihan5-answers", JSON.stringify(answers));
+  updateCount();
+}
+function updateCount(){
+  const done=Object.keys(answers).length;
+  const el=$("#tcount"); if(el) el.textContent=done+"/50 terjawab";
+  const u=$("#unans"); if(u) u.textContent=done<50?`Baru ${done} dari 50 soal terjawab. ${50-done} soal belum dijawab.`:"Semua 50 soal sudah terjawab. Cek ulang dulu sebelum kirim.";
+}
+function submitQuiz(auto){
+  if(submitted) return;
+  const done=Object.keys(answers).length;
+  if(!auto && done<50 && !confirm(`Masih ada ${50-done} soal belum dijawab. Tetap kirim? (Soal kosong = 0)`)) return;
+  submitted=true; clearInterval(timerId);
+  const elapsed=startedAt?Math.round((Date.now()-startedAt)/1000):0;
+  const sc=scoreAll();
+  const summaryLine=DATA.topics.map(t=>`${t} ${sc.per[t].score}/50`).join(", ")+`, Total ${sc.total}/250, Waktu ${fmt(elapsed)}`;
+  result={sc,elapsed,summaryLine,auto,at:new Date().toISOString()};
+  localStorage.setItem("skd-latihan5-result", JSON.stringify(result));
+  showResult();
+}
+function showResult(){
+  if(!result){ result=JSON.parse(localStorage.getItem("skd-latihan5-result")||"null"); if(!result){renderStart();return;} }
+  const {sc,elapsed}=result;
+  const saved=JSON.parse(localStorage.getItem("skd-latihan5-answers")||"{}");
+  let h=`<div class="card"><span class="badge">Hasil Latihan 5 Topik Lemah</span>
+  <h1>Hasil lo</h1>
+  <p><b>Waktu pengerjaan: ${fmt(elapsed)}</b> dari 46 menit ${result.auto?"(waktu habis, otomatis terkirim)":""}</p>
+  <div class="score">${sc.total}<span style="font-size:20px;color:var(--muted)"> / 250</span></div>
+  <p>${sc.total>=200?'<span class="ok"><b>Target total tercapai (&ge;200).</b></span>':'<span class="bad"><b>Target total belum tercapai (target &ge;200).</b></span>'} ${sc.correct} dari 50 soal benar.</p>
+  <table><tr><th>Topik</th><th>Benar</th><th>Skor</th><th>Target</th></tr>`;
+  for(const t of DATA.topics){
+    const p=sc.per[t];
+    h+=`<tr><td>${esc(t)}</td><td>${p.correct}/10</td><td>${p.score}/50 (${p.score*2}%)</td><td>${p.score>=40?'<span class="ok">LOLOS</span>':'<span class="bad">BELUM</span>'}</td></tr>`;
+  }
+  h+=`</table></div><div class="card"><h2>Pembahasan soal yang salah</h2>`;
+  let wrong=0;
+  for(const q of DATA.questions){
+    const a=answers[q.n] ?? saved[q.n];
+    if(a===q.correct) continue;
+    wrong++;
+    h+=`<div class="wrong"><b>${q.n}. [${esc(q.topic)}] ${esc(q.stem)}</b><br>Jawaban lo: <b>${a||"(kosong)"}</b> &middot; Jawaban benar: <b>${q.correct}</b><br><span class="small">${esc(q.expl)}</span></div>`;
+  }
+  if(wrong===0) h+=`<p>Semua soal benar. Mantap, bro.</p>`;
+  const copyText=`Latihan 5 Topik Lemah — Spasysol\n${result.summaryLine}`;
+  h+=`</div><div class="card"><h2>Kirim hasil ke Babu</h2>
+  <textarea readonly id="copybox">${esc(copyText)}</textarea>
+  <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('copybox').value).then(()=>alert('Ringkasan disalin. Tempel di chat ke Babu.'))">Salin ringkasan hasil</button>
+  <button class="btn ghost" onclick="localStorage.removeItem('skd-latihan5-result');answers={};renderStart()">Kerjakan ulang dari awal</button>
+  <a class="btn ghost" href="./">Kembali ke Diagnostik Minggu 1</a></div>`;
+  $("#app").innerHTML=h; window.scrollTo(0,0);
+}
+renderStart();
+</script>
+</body>
+</html>
