@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnostik SKD Minggu 1 — CPNS 2026 (BPS Garut)</title>
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+--orange:#ea580c;--orange-d:#c2410c;--green:#15803d;--red:#b91c1c;--amber:#b45309;--soft:#f8fafc}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+.card{background:var(--card);border-radius:16px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 8px}
+p{line-height:1.55;margin:8px 0}.muted{color:var(--muted);font-size:14px}
+.badge{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;background:var(--orange);color:#fff;margin-top:12px}
+.btn:hover{background:var(--orange-d)}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.timer{position:sticky;top:0;z-index:10;background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.timer b{font-size:22px;font-variant-numeric:tabular-nums}.timer.low b{color:#fca5a5}
+.prog{height:8px;background:#334155;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--orange);width:0%}
+.q{margin-bottom:22px}.q .stem{font-weight:600;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:15px;line-height:1.45;cursor:pointer}
+.opt.sel{border-color:var(--orange);background:#fff7ed}
+.opt b{margin-right:6px}
+.sec{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:26px 0 4px}
+.score{font-size:44px;font-weight:800;line-height:1}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.cell{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.cell b{font-size:26px;display:block}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+.wrong{border-left:4px solid var(--red);padding:10px 12px;background:#fef2f2;border-radius:8px;margin-bottom:10px}
+.right-note{border-left:4px solid var(--green);padding:10px 12px;background:#f0fdf4;border-radius:8px;margin-bottom:10px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = {"questions": [{"n": 1, "stem": "Seorang ASN menolak memberikan pelayanan kepada warga yang berbeda suku dengannya. Perilaku tersebut paling bertentangan dengan sila…", "options": {"A": "Ketuhanan Yang Maha Esa", "B": "Kemanusiaan yang adil dan beradab", "C": "Persatuan Indonesia", "D": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", "E": "Keadilan sosial bagi seluruh rakyat Indonesia"}}, {"n": 2, "stem": "Semboyan Bhinneka Tunggal Ika berasal dari kitab…", "options": {"A": "Negarakertagama", "B": "Sutasoma", "C": "Arjunawiwaha", "D": "Pararaton", "E": "Bharatayuddha"}}, {"n": 3, "stem": "Menurut UUD 1945, kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar. Hal ini diatur dalam…", "options": {"A": "Pasal 1 ayat (1)", "B": "Pasal 1 ayat (2)", "C": "Pasal 1 ayat (3)", "D": "Pasal 2 ayat (1)", "E": "Pasal 4 ayat (1)"}}, {"n": 4, "stem": "Warga negara berhak memeluk agama dan beribadat menurut agamanya. Jaminan ini tercantum dalam UUD 1945 Pasal…", "options": {"A": "27 ayat (1)", "B": "28E ayat (1)", "C": "29 ayat (2)", "D": "31 ayat (1)", "E": "34 ayat (1)"}}, {"n": 5, "stem": "Dalam rapat desa, seorang warga berbeda pendapat dengan kepala desa tetapi tetap menyampaikan pendapatnya dengan sopan dan menerima hasil musyawarah. Sikap ini mencerminkan sila keempat, yaitu…", "options": {"A": "mengutamakan kepentingan pribadi di atas kepentingan bersama", "B": "musyawarah untuk mencapai mufakat dengan semangat kekeluargaan", "C": "memaksakan pendapat mayoritas tanpa mendengar minoritas", "D": "mengambil keputusan sepihak demi efisiensi", "E": "menolak hasil musyawarah yang tidak sesuai keinginan"}}, {"n": 6, "stem": "Bentuk bela negara yang paling sesuai bagi seorang ASN di lingkungan kerjanya adalah…", "options": {"A": "mengikuti pelatihan militer setiap akhir pekan", "B": "bekerja profesional, jujur, dan menjaga rahasia negara", "C": "mengkritik kebijakan pemerintah di media sosial setiap hari", "D": "menolak membayar pajak sebagai bentuk protes", "E": "hanya melayani warga yang satu daerah dengannya"}}, {"n": 7, "stem": "Pasal 27 ayat (1) UUD 1945 menegaskan bahwa segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya. Konsekuensi langsung dari pasal ini adalah…", "options": {"A": "pejabat negara kebal dari tuntutan hukum", "B": "hukum berlaku sama bagi semua warga tanpa pandang jabatan", "C": "warga boleh memilih hukum mana yang ditaati", "D": "hukum adat selalu lebih tinggi dari hukum nasional", "E": "hanya warga yang taat pajak yang dilindungi hukum"}}, {"n": 8, "stem": "Kata baku yang benar adalah…", "options": {"A": "apotik", "B": "praktek", "C": "ijazah", "D": "aktifitas", "E": "sekertaris"}}, {"n": 9, "stem": "Gotong royong membangun jembatan desa yang rusak karena banjir adalah contoh nyata dari sila…", "options": {"A": "pertama", "B": "kedua", "C": "ketiga", "D": "keempat", "E": "kelima"}}, {"n": 10, "stem": "Seorang pejabat menerima hadiah mahal dari pengusaha yang sedang mengurus izin di instansinya. Tindakan yang paling sesuai dengan nilai integritas adalah…", "options": {"A": "menerima hadiah itu karena sudah menjadi kebiasaan", "B": "menerima lalu melaporkannya sebagian saja", "C": "menolak hadiah dan melaporkan upaya gratifikasi tersebut", "D": "menerima hadiah tetapi tidak memengaruhi keputusan izin", "E": "meminta hadiah ditukar dengan bentuk lain yang tidak terlihat"}}, {"n": 11, "stem": "Negara Indonesia adalah negara hukum. Pernyataan ini tercantum dalam UUD 1945 Pasal…", "options": {"A": "1 ayat (1)", "B": "1 ayat (3)", "C": "2 ayat (2)", "D": "3 ayat (1)", "E": "4 ayat (2)"}}, {"n": 12, "stem": "Dalam pidato kenegaraan, Presiden menyebut bahwa perbedaan suku, agama, dan bahasa adalah kekayaan bangsa, bukan ancaman. Pernyataan ini sejalan dengan…", "options": {"A": "nasionalisme sempit", "B": "Bhinneka Tunggal Ika", "C": "chauvinisme", "D": "primordialisme", "E": "etnosentrisme"}}, {"n": 13, "stem": "Bacalah kalimat berikut: \"Pemerintah daerah *mengupayakan* peningkatan layanan kesehatan di daerah terpencil.\" Kata yang dicetak miring sudah baku. Manakah penulisan yang TIDAK baku?", "options": {"A": "\"masyarakat\" ditulis \"masarakat\"", "B": "\"kualitas\" ditulis \"kwalitas\"", "C": "\"risiko\" ditulis \"resiko\"", "D": "Semua pilihan A, B, dan C tidak baku", "E": "Semua pilihan A, B, dan C sudah baku"}}, {"n": 14, "stem": "Hak warga negara atas pendidikan diatur dalam UUD 1945 Pasal 31, yang antara lain menyatakan bahwa setiap warga negara berhak mendapat pendidikan. Kewajiban negara yang menyertainya adalah…", "options": {"A": "membiayai seluruh pendidikan swasta tanpa syarat", "B": "mengusahakan dan menyelenggarakan satu sistem pendidikan nasional", "C": "menyerahkan pendidikan sepenuhnya kepada masyarakat", "D": "mewajibkan semua warga bersekolah di sekolah negeri", "E": "menggratiskan pendidikan hanya sampai jenjang SMA"}}, {"n": 15, "stem": "Seorang siswa menemukan dompet berisi uang di halaman sekolah dan menyerahkannya ke guru tanpa mengambil isinya sedikit pun. Nilai Pancasila yang paling menonjol di sini adalah…", "options": {"A": "nasionalisme", "B": "integritas — kejujuran dan tanggung jawab", "C": "bela negara", "D": "musyawarah", "E": "gotong royong"}}, {"n": 16, "stem": "Empat konsensus kebangsaan Indonesia terdiri atas Pancasila, UUD 1945, NKRI, dan…", "options": {"A": "Sumpah Pemuda", "B": "Bhinneka Tunggal Ika", "C": "Proklamasi 17 Agustus 1945", "D": "Garuda Pancasila", "E": "Wawasan Nusantara"}}, {"n": 17, "stem": "Dalam kehidupan bermasyarakat, seseorang yang berbeda agama dengannya tetap ia hormati dan ia undang dalam kegiatan sosial kampung. Sikap ini merupakan penerapan sila…", "options": {"A": "pertama — Ketuhanan Yang Maha Esa", "B": "kedua — Kemanusiaan yang adil dan beradab", "C": "ketiga — Persatuan Indonesia", "D": "keempat — Kerakyatan", "E": "kelima — Keadilan sosial"}}, {"n": 18, "stem": "Lembaga negara yang memegang kekuasaan pemerintahan menurut UUD 1945 Pasal 4 ayat (1) adalah…", "options": {"A": "Majelis Permusyawaratan Rakyat", "B": "Dewan Perwakilan Rakyat", "C": "Presiden", "D": "Mahkamah Agung", "E": "Badan Pemeriksa Keuangan"}}, {"n": 19, "stem": "Seorang ASN melihat rekan kerjanya memalsukan laporan perjalanan dinas. Sikap yang paling tepat adalah…", "options": {"A": "diam karena bukan urusannya", "B": "ikut memalsukan agar kompak dengan rekan", "C": "menegur rekan dan melaporkan sesuai mekanisme yang berlaku", "D": "menyebarkan kabar itu ke grup WhatsApp kantor", "E": "meminta bagian dari uang hasil pemalsuan agar diam"}}, {"n": 20, "stem": "Ide pokok sebuah teks bacaan biasanya dapat ditemukan pada…", "options": {"A": "kalimat pertama atau terakhir paragraf", "B": "kata yang paling panjang dalam paragraf", "C": "judul karangan saja, bukan isi paragraf", "D": "kalimat yang berisi contoh-contoh rinci", "E": "kata penghubung antarkalimat"}}, {"n": 21, "stem": "Semua ASN wajib menaati peraturan perundang-undangan. Budi adalah ASN. Kesimpulan yang sah adalah…", "options": {"A": "Budi boleh tidak menaati peraturan tertentu", "B": "Budi wajib menaati peraturan perundang-undangan", "C": "Budi bukan ASN jika tidak menaati peraturan", "D": "Semua orang wajib menaati peraturan perundang-undangan", "E": "Tidak dapat disimpulkan apa pun"}}, {"n": 22, "stem": "Tidak ada ikan yang bisa terbang. Nemo adalah ikan. Kesimpulan yang sah adalah…", "options": {"A": "Nemo bisa terbang", "B": "Nemo bukan ikan", "C": "Nemo tidak bisa terbang", "D": "Semua yang tidak bisa terbang adalah ikan", "E": "Nemo mungkin bisa terbang"}}, {"n": 23, "stem": "Data tiga tahun terakhir: setiap kali harga tiket kereta naik, jumlah penumpang turun; setiap kali ada promo, jumlah penumpang naik. Kesimpulan induktif yang paling mungkin adalah…", "options": {"A": "harga tiket adalah satu-satunya faktor jumlah penumpang", "B": "harga tiket memengaruhi jumlah penumpang", "C": "promo selalu merugikan perusahaan kereta", "D": "jumlah penumpang tidak pernah berubah", "E": "harga tiket dan jumlah penumpang tidak berhubungan"}}, {"n": 24, "stem": "Lima pelamar A, B, C, D, E diwawancarai berurutan. A diwawancarai pertama. B diwawancarai tepat setelah A. D diwawancarai sebelum C. E diwawancarai terakhir. Urutan yang mungkin adalah…", "options": {"A": "A, B, D, C, E", "B": "D, A, B, C, E", "C": "A, D, B, C, E", "D": "B, A, D, C, E", "E": "A, B, C, D, E"}}, {"n": 25, "stem": "Deret: 2, 6, 12, 20, 30, …", "options": {"A": "36", "B": "40", "C": "42", "D": "44", "E": "48"}}, {"n": 26, "stem": "Sebuah toko menjual tas seharga Rp240.000 setelah diskon 25%. Harga sebelum diskon adalah…", "options": {"A": "Rp300.000", "B": "Rp320.000", "C": "Rp288.000", "D": "Rp260.000", "E": "Rp360.000"}}, {"n": 27, "stem": "Semua kucing adalah mamalia. Sebagian mamalia hidup di air. Kesimpulan yang sah adalah…", "options": {"A": "Sebagian kucing hidup di air", "B": "Semua mamalia adalah kucing", "C": "Tidak ada kucing yang hidup di air", "D": "Tidak dapat disimpulkan apakah ada kucing yang hidup di air", "E": "Semua kucing hidup di air"}}, {"n": 28, "stem": "Deret: 3, 9, 27, 81, …", "options": {"A": "108", "B": "162", "C": "189", "D": "243", "E": "324"}}, {"n": 29, "stem": "15% dari Rp2.400.000 adalah…", "options": {"A": "Rp300.000", "B": "Rp360.000", "C": "Rp240.000", "D": "Rp420.000", "E": "Rp180.000"}}, {"n": 30, "stem": "Sebuah kota mencatat: Senin hujan, Selasa hujan, Rabu cerah, Kamis hujan, Jumat hujan, Sabtu cerah. Pola yang paling mungkin untuk Minggu adalah…", "options": {"A": "pasti hujan", "B": "pasti cerah", "C": "lebih mungkin hujan (pola 2 hujan, 1 cerah)", "D": "tidak ada pola sama sekali", "E": "pasti badai"}}, {"n": 31, "stem": "Perbandingan uang Andi dan Budi adalah 3 : 5. Jumlah uang mereka Rp64.000. Selisih uang mereka adalah…", "options": {"A": "Rp8.000", "B": "Rp12.000", "C": "Rp16.000", "D": "Rp20.000", "E": "Rp24.000"}}, {"n": 32, "stem": "Deret: 100, 90, 81, 73, 66, …", "options": {"A": "58", "B": "59", "C": "60", "D": "61", "E": "62"}}, {"n": 33, "stem": "Jika semua peserta yang lolos SKD mengikuti SKB, dan Rina lolos SKD, maka…", "options": {"A": "Rina tidak mengikuti SKB", "B": "Rina mengikuti SKB", "C": "Rina mungkin lolos SKD", "D": "Semua peserta SKB lolos SKD", "E": "Rina belum tentu peserta SKD"}}, {"n": 34, "stem": "Sebuah mobil menempuh 150 km dengan kecepatan rata-rata 60 km/jam. Waktu tempuhnya adalah…", "options": {"A": "2 jam", "B": "2 jam 15 menit", "C": "2 jam 30 menit", "D": "2 jam 45 menit", "E": "3 jam"}}, {"n": 35, "stem": "Deret: 5, 11, 23, 47, 95, …", "options": {"A": "143", "B": "167", "C": "189", "D": "191", "E": "199"}}, {"n": 36, "stem": "Di sebuah kantor, Rudi lebih tinggi dari Sinta. Sinta lebih tinggi dari Dewi. Dewi lebih tinggi dari Agus. Siapa yang paling pendek?", "options": {"A": "Rudi", "B": "Sinta", "C": "Dewi", "D": "Agus", "E": "Tidak dapat ditentukan"}}, {"n": 37, "stem": "Empat toko menjual barang yang sama: toko P Rp120.000, toko Q Rp90.000 setelah diskon 10% dari Rp100.000, toko R Rp95.000, toko S Rp110.000 setelah diskon 20% dari Rp137.500. Toko termurah adalah…", "options": {"A": "P", "B": "Q", "C": "R", "D": "S", "E": "P dan R sama murah"}}, {"n": 38, "stem": "Semua buku di rak A adalah buku sejarah. Buku \"Indonesia Merdeka\" ada di rak A. Kesimpulan yang sah adalah…", "options": {"A": "\"Indonesia Merdeka\" bukan buku sejarah", "B": "\"Indonesia Merdeka\" adalah buku sejarah", "C": "Semua buku sejarah ada di rak A", "D": "Rak A hanya berisi \"Indonesia Merdeka\"", "E": "Tidak dapat disimpulkan"}}, {"n": 39, "stem": "Survei kecil: dari 10 warung yang buka sampai malam, 8 warung mencatat omzet naik; dari 10 warung yang tutup sore, 3 warung mencatat omzet naik. Kesimpulan induktif yang paling hati-hati adalah…", "options": {"A": "buka sampai malam pasti menaikkan omzet", "B": "buka sampai malam cenderung berkaitan dengan omzet naik", "C": "tutup sore selalu merugikan", "D": "omzet hanya ditentukan jam buka", "E": "semua warung harus buka sampai malam"}}, {"n": 40, "stem": "Jika hari ini Rabu, maka 10 hari lagi adalah…", "options": {"A": "Jumat", "B": "Sabtu", "C": "Minggu", "D": "Senin", "E": "Selasa"}}, {"n": 41, "stem": "Seorang warga datang ke kantor lo pukul 15.30 dengan berkas tidak lengkap, sementara jam layanan tutup pukul 16.00. Lo akan…", "options": {"A": "Menolak mentah-mentah dan menyuruhnya pulang", "B": "Memeriksa berkasnya, menjelaskan kekurangannya, dan membantunya melengkapi yang bisa dilengkapi hari itu", "C": "Menyuruhnya datang besok tanpa menjelaskan apa yang kurang", "D": "Menerima berkas apa adanya agar cepat selesai", "E": "Meminta rekan lain yang menangani tanpa penjelasan"}}, {"n": 42, "stem": "Rekan satu tim lo sedang kewalahan karena dua anggota tim cuti bersamaan, dan tenggat laporan tinggal dua hari. Lo akan…", "options": {"A": "Fokus pada tugas lo sendiri saja", "B": "Menawarkan bantuan pada bagian yang paling mendesak dan mengatur ulang pembagian tugas bersama", "C": "Melapor ke atasan bahwa tim tidak akan selesai tepat waktu", "D": "Mengerjakan semuanya sendiri tanpa memberi tahu siapa pun", "E": "Meminta tenggat diundur tanpa mencoba menyesuaikan beban kerja"}}, {"n": 43, "stem": "Di lingkungan kerja ada rekan dari suku dan agama yang berbeda dengan lo. Saat ada kegiatan bersama, lo akan…", "options": {"A": "Menghindari kegiatan yang melibatkan perbedaan itu", "B": "Menghormati perbedaannya, tetap berinteraksi setara, dan mengajaknya berkolaborasi", "C": "Memintanya menyesuaikan diri sepenuhnya dengan kebiasaan lo", "D": "Bersikap biasa saja tapi diam-diam menjauhinya", "E": "Hanya berinteraksi bila ada perintah atasan"}}, {"n": 44, "stem": "Instansi lo baru memakai aplikasi layanan digital, tetapi banyak warga lansia kesulitan menggunakannya. Lo akan…", "options": {"A": "Menyuruh warga belajar sendiri dari internet", "B": "Membantu warga langkah demi langkah memakai aplikasi, dan mengusulkan pendampingan khusus bagi lansia", "C": "Tetap memakai cara lama secara diam-diam untuk semua warga", "D": "Menolak memakai aplikasi baru itu", "E": "Melayani warga lansia seadanya tanpa pendampingan"}}, {"n": 45, "stem": "Lo menemukan kesalahan kecil pada laporan yang sudah lo kirim ke atasan, dan kesalahan itu tidak memengaruhi kesimpulan laporan. Lo akan…", "options": {"A": "Membiarkannya karena tidak berpengaruh", "B": "Mengoreksi dan menyampaikan perbaikan itu ke atasan secara terbuka", "C": "Menyalahkan rekan yang ikut memeriksa laporan", "D": "Menunggu sampai ada yang menyadari kesalahan itu", "E": "Menghapus jejak laporan lama tanpa memberi tahu siapa pun"}}, {"n": 46, "stem": "Seorang warga marah-marah di loket karena permohonannya ditolak. Lo akan…", "options": {"A": "Membalas dengan nada marah yang sama", "B": "Tetap tenang, mendengarkan keluhannya, menjelaskan alasan penolakan dan jalur yang bisa ditempuh", "C": "Mengabaikannya dan melayani warga berikutnya", "D": "Mengabulkan permohonannya agar ia berhenti marah", "E": "Memanggil keamanan tanpa mencoba berkomunikasi dulu"}}, {"n": 47, "stem": "Lo diminta atasan mengerjakan tugas di luar bidang lo dengan tenggat ketat, sementara tugas utama lo juga menumpuk. Lo akan…", "options": {"A": "Menolak tugas tambahan itu mentah-mentah", "B": "Mengomunikasikan beban kerja lo, menyusun prioritas bersama atasan, dan mengerjakan sesuai kesepakatan", "C": "Menerima semua tugas lalu mengerjakan asal-asalan", "D": "Mengerjakan tugas tambahan dan mengabaikan tugas utama tanpa memberi tahu", "E": "Meminta rekan mengerjakan tugas utama lo tanpa izin atasan"}}, {"n": 48, "stem": "Ada ajakan di grup chat untuk menyebarkan konten yang menyudutkan kelompok agama tertentu. Lo akan…", "options": {"A": "Ikut menyebarkan karena ramai", "B": "Menolak ikut menyebarkan dan mengingatkan bahwa konten itu merusak kerukunan", "C": "Diam saja dan membiarkan penyebaran berlanjut", "D": "Menyebarkan dengan menambahkan komentar netral", "E": "Keluar dari grup tanpa berkata apa-apa"}}, {"n": 49, "stem": "Sistem layanan online kantor down saat antrean warga sedang panjang. Lo akan…", "options": {"A": "Menyuruh semua warga pulang", "B": "Menenangkan warga, menjelaskan situasinya, mencatat kebutuhan mereka, dan melayani manual yang memungkinkan", "C": "Duduk diam menunggu sistem pulih tanpa memberi kabar", "D": "Melayani hanya warga yang lo kenal", "E": "Menyalahkan bagian IT di depan warga"}}, {"n": 50, "stem": "Rekan kerja lo berhasil menyelesaikan proyek sulit dan mendapat pujian atasan. Lo akan…", "options": {"A": "Merasa iri dan meremehkan pencapaiannya di belakang", "B": "Memberi selamat dengan tulus dan mempelajari cara kerjanya untuk diterapkan di tugas lo", "C": "Mengklaim sebagian keberhasilan itu sebagai kontribusi lo", "D": "Mengabaikannya karena bukan urusan lo", "E": "Menyindirnya di depan rekan lain"}}, {"n": 51, "stem": "Lo menerima telepon dari warga yang menanyakan prosedur yang sebenarnya sudah tertulis jelas di papan pengumuman. Lo akan…", "options": {"A": "Menjawab dengan sabar dan menjelaskan prosedurnya secara ringkas", "B": "Menyuruhnya membaca sendiri papan pengumuman dengan nada kesal", "C": "Menutup telepon tanpa menjawab", "D": "Memberi jawaban seadanya agar cepat selesai", "E": "Memintanya datang langsung tanpa memberi informasi apa pun"}}, {"n": 52, "stem": "Dalam rapat tim, pendapat lo ditolak mayoritas. Lo akan…", "options": {"A": "Ngotot mempertahankan pendapat dan menolak hasil rapat", "B": "Menerima hasil musyawarah, tetap berkontribusi pada keputusan bersama, dan mengevaluasi pendapat lo sendiri", "C": "Menarik diri dari tim", "D": "Menyebarkan ketidakpuasan ke rekan lain", "E": "Mengajukan pendapat yang sama di setiap rapat berikutnya tanpa perubahan"}}, {"n": 53, "stem": "Lo melihat warga kesulitan mengisi formulir karena keterbatasan membaca. Lo akan…", "options": {"A": "Membiarkannya karena itu bukan tugas lo", "B": "Membantunya mengisi dengan sabar, membacakan isian, dan memastikan datanya benar", "C": "Menyuruh keluarganya yang mengisi tanpa pendampingan", "D": "Mengisi formulirnya sembarangan agar cepat selesai", "E": "Memintanya datang lain hari dengan pendamping"}}, {"n": 54, "stem": "Atasan lo meminta lo memprioritaskan permohonan dari kerabatnya di luar antrean. Lo akan…", "options": {"A": "Langsung mendahulukan permohonan itu", "B": "Menjelaskan bahwa antrean berlaku sama untuk semua dan tetap melayani sesuai urutan", "C": "Mendahulukan secara diam-diam agar tidak ketahuan", "D": "Menolak dengan kasar di depan warga lain", "E": "Mengalihkan permohonan itu ke rekan lain agar lo tidak terlibat"}}, {"n": 55, "stem": "Lo diminta mempelajari aplikasi perkantoran baru dalam waktu singkat untuk mendukung layanan. Lo akan…", "options": {"A": "Menolak karena bukan bidang lo", "B": "Mempelajari fitur dasarnya, berlatih, dan meminta bantuan rekan yang sudah mahir", "C": "Berpura-pura sudah bisa lalu mengerjakan asal-asalan", "D": "Menunggu pelatihan resmi tanpa berusaha belajar sendiri", "E": "Meminta tugas itu dipindah ke orang lain"}}, {"n": 56, "stem": "Di media sosial, beredar kabar bohong tentang instansi lo. Seorang warga menanyakannya ke lo. Lo akan…", "options": {"A": "Ikut menyebarkan kabar itu agar viral", "B": "Menjelaskan fakta sebenarnya dengan tenang dan mengarahkan warga ke sumber resmi", "C": "Menghindar dan tidak menjawab pertanyaan warga", "D": "Membenarkan kabar itu sebagian agar terlihat netral", "E": "Menyalahkan pihak lain tanpa bukti"}}, {"n": 57, "stem": "Lo dan rekan lo berbeda pendapat soal cara menyelesaikan tugas, dan perdebatan mulai memanas. Lo akan…", "options": {"A": "Terus berdebat sampai rekan lo menyerah", "B": "Mengusulkan jeda sejenak, mendengarkan alasan rekan, dan mencari jalan tengah berdasarkan tujuan bersama", "C": "Melapor ke atasan bahwa rekan lo sulit diajak kerja sama", "D": "Mengerjakan tugas itu sendiri tanpa koordinasi", "E": "Diam dan membiarkan tugas terbengkalai"}}, {"n": 58, "stem": "Lo diberi tanggung jawab mengelola arsip penting kantor. Lo akan…", "options": {"A": "Menyimpan arsip seadanya tanpa sistem", "B": "Menata arsip secara rapi, menjaga kerahasiaannya, dan membuat catatan peminjaman", "C": "Membiarkan siapa saja mengambil arsip tanpa pencatatan", "D": "Menyimpan arsip di tempat pribadi agar aman", "E": "Menunda penataan arsip sampai ada waktu luang"}}, {"n": 59, "stem": "Warga dari daerah terpencil datang jauh-jauh tetapi datang setelah jam layanan karena kendala transportasi. Lo akan…", "options": {"A": "Menolaknya karena sudah lewat jam layanan", "B": "Tetap melayaninya dengan menyesuaikan prosedur yang memungkinkan, karena ia sudah menempuh perjalanan jauh", "C": "Menyuruhnya menginap dan datang besok tanpa bantuan", "D": "Melayaninya hanya jika ada imbalan", "E": "Memintanya menghubungi kantor pusat sendiri"}}, {"n": 60, "stem": "Lo mengetahui ada celah pada sistem antrean online yang bisa dimanfaatkan untuk mendahulukan permohonan tertentu. Lo akan…", "options": {"A": "Memanfaatkan celah itu untuk kepentingan sendiri", "B": "Melaporkan celah itu ke atasan/bagian terkait agar segera diperbaiki", "C": "Membiarkannya karena bukan tanggung jawab lo", "D": "Memberi tahu rekan dekat agar bisa memanfaatkannya", "E": "Menunggu sampai ada yang menyalahgunakannya baru melapor"}}], "twkKey": {"1": "B", "2": "B", "3": "B", "4": "C", "5": "B", "6": "B", "7": "B", "8": "C", "9": "C", "10": "C", "11": "B", "12": "B", "13": "D", "14": "B", "15": "B", "16": "B", "17": "A", "18": "C", "19": "C", "20": "A"}, "tiuKey": {"21": "B", "22": "C", "23": "B", "24": "A", "25": "C", "26": "B", "27": "D", "28": "D", "29": "B", "30": "C", "31": "C", "32": "C", "33": "B", "34": "C", "35": "D", "36": "D", "37": "B", "38": "B", "39": "B", "40": "B"}, "tiuExpl": {"21": "Budi ASN, maka wajib menaati peraturan.", "22": "Nemo ikan, ikan tidak bisa terbang.", "23": "korelasi harga–penumpang dari data, tanpa klaim mutlak.", "24": "A pertama, B tepat setelah A, D sebelum C, E terakhir: A, B, D, C, E.", "25": "selisih 4, 6, 8, 10 → berikut 12 → 30+12=42.", "26": "Rp240.000 = 75% harga awal → 240.000/0,75 = Rp320.000.", "27": "dari premis tidak dapat disimpulkan soal kucing yang hidup di air.", "28": "×3 tiap langkah → 81×3=243.", "29": "0,15 × 2.400.000 = 360.000.", "30": "pola 2 hujan, 1 cerah → Minggu lebih mungkin hujan.", "31": "Andi 3/8×64.000=24.000, Budi 40.000 → selisih 16.000.", "32": "selisih −10, −9, −8, −7 → berikut −6 → 66−6=60.", "33": "Rina lolos SKD → mengikuti SKB.", "34": "150/60 = 2,5 jam = 2 jam 30 menit.", "35": "×2+1 tiap langkah → 95×2+1=191.", "36": "urutan tinggi: Rudi > Sinta > Dewi > Agus → Agus paling pendek.", "37": "Q = 90.000 (termurah; R 95.000, S 110.000, P 120.000).", "38": "\"Indonesia Merdeka\" di rak A, semua buku rak A adalah buku sejarah.", "39": "data kecil menunjukkan kecenderungan, bukan kepastian.", "40": "Rabu + 10 hari: Kamis(1) Jumat(2) Sabtu(3) Minggu(4) Senin(5) Selasa(6) Rabu(7) Kamis(8) Jumat(9) Sabtu(10) → Sabtu."}, "tkpKey": {"41": {"B": 5, "E": 3, "C": 2, "D": 2, "A": 1}, "42": {"B": 5, "D": 4, "C": 3, "E": 2, "A": 1}, "43": {"B": 5, "E": 3, "D": 2, "C": 2, "A": 1}, "44": {"B": 5, "C": 3, "E": 2, "D": 1, "A": 1}, "45": {"B": 5, "D": 3, "A": 2, "C": 1, "E": 1}, "46": {"B": 5, "E": 3, "C": 2, "D": 2, "A": 1}, "47": {"B": 5, "E": 3, "D": 2, "C": 2, "A": 1}, "48": {"B": 5, "E": 3, "C": 2, "D": 2, "A": 1}, "49": {"B": 5, "C": 3, "E": 2, "D": 1, "A": 1}, "50": {"B": 5, "D": 3, "E": 2, "C": 1, "A": 1}, "51": {"A": 5, "D": 3, "E": 2, "B": 2, "C": 1}, "52": {"B": 5, "E": 3, "D": 2, "C": 1, "A": 1}, "53": {"B": 5, "E": 3, "C": 2, "A": 1, "D": 1}, "54": {"B": 5, "E": 3, "D": 2, "C": 2, "A": 1}, "55": {"B": 5, "D": 3, "E": 2, "C": 1, "A": 1}, "56": {"B": 5, "C": 3, "E": 2, "D": 1, "A": 1}, "57": {"B": 5, "E": 3, "D": 2, "C": 1, "A": 1}, "58": {"B": 5, "E": 3, "A": 2, "C": 1, "D": 1}, "59": {"B": 5, "C": 3, "E": 2, "D": 1, "A": 1}, "60": {"B": 5, "E": 3, "C": 2, "D": 1, "A": 1}}, "topics": {"TWK": {"Nasionalisme": [1, 9, 12], "Integritas": [10, 15, 19], "Bela negara": [6], "Empat konsensus kebangsaan": [2, 3, 5, 11, 16, 18], "Bahasa Indonesia": [8, 13, 20], "UUD 1945": [4, 7, 14]}, "TIU": {"Silogisme": [21, 22, 27, 33, 38], "Induktif": [23, 30, 39], "Analitis": [24, 36], "Numerik": [26, 29, 31, 34, 37, 40], "Deret angka": [25, 28, 32, 35]}, "TKP": {"Pelayanan publik": [41, 46, 49, 51, 53, 59], "Jejaring kerja": [42, 50, 52, 57], "Sosial budaya": [43, 48], "Adaptasi TIK": [44, 55, 60], "Profesionalisme": [45, 47, 54, 58], "Anti radikalisme": [56]}}};
+const TOTAL_TIME = 55*60; // 55 menit
+const TARGETS = {TWK:70, TIU:74, TKP:84};
+const SCALE = {TWK:1.5, TIU:1.75, TKP:2.25}; // ke skala SKD penuh
+const PASS = {TWK:65, TIU:80, TKP:166};
+let answers = {}, startedAt=null, remaining=TOTAL_TIME, timerId=null, submitted=false, result=null;
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt = s => { s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const sectionOf = n => n<=20?"TWK":n<=40?"TIU":"TKP";
+
+function scoreAll(){
+  const out={TWK:{correct:0,score:0,max:100},TIU:{correct:0,score:0,max:100},TKP:{correct:0,score:0,max:100}};
+  for(const q of DATA.questions){
+    const a=answers[q.n]; if(!a) continue;
+    const sec=sectionOf(q.n);
+    if(sec==="TWK"){ if(a===DATA.twkKey[q.n]){out.TWK.correct++; out.TWK.score+=5;} }
+    else if(sec==="TIU"){ if(a===DATA.tiuKey[q.n]){out.TIU.correct++; out.TIU.score+=5;} }
+    else { out.TKP.score += DATA.tkpKey[q.n][a]||0; if(DATA.tkpKey[q.n][a]===5) out.TKP.correct++; }
+  }
+  out.total = out.TWK.score+out.TIU.score+out.TKP.score;
+  return out;
+}
+function topicBreakdown(sc){
+  const rows=[];
+  for(const sec of ["TWK","TIU","TKP"]){
+    for(const [topic, nums] of Object.entries(DATA.topics[sec])){
+      let got=0, max=0;
+      for(const n of nums){
+        const a=answers[n]; max += sec==="TKP"?5:5;
+        if(!a) continue;
+        if(sec==="TWK" && a===DATA.twkKey[n]) got+=5;
+        if(sec==="TIU" && a===DATA.tiuKey[n]) got+=5;
+        if(sec==="TKP") got += DATA.tkpKey[n][a]||0;
+      }
+      rows.push({sec, topic, got, max, pct: Math.round(got/max*100)});
+    }
+  }
+  return rows.sort((a,b)=>a.pct-b.pct);
+}
+
+function renderStart(){
+  const last = JSON.parse(localStorage.getItem("skd-diag-result")||"null");
+  $("#app").innerHTML = `
+  <div class="card"><span class="badge">CPNS 2026 &middot; BPS Garut &middot; Statistisi Ahli Pertama</span>
+  <h1>Diagnostik SKD Minggu 1</h1>
+  <p>60 soal &middot; TWK 20 &middot; TIU 20 &middot; TKP 20 &middot; semua pilihan A&ndash;E.</p>
+  <p><b>Waktu: 55 menit</b> (ritme CAT asli: 110 soal / 100 menit &asymp; 55 detik per soal). Timer jalan begitu lo tekan Mulai, dan soal otomatis terkirim saat waktu habis.</p>
+  <p>Penilaian: TWK &amp; TIU benar = 5, salah = 0. TKP tiap jawaban bernilai 1&ndash;5. Maksimal tiap subtes 100, total 300.</p>
+  <p>Target latihan: <b>TWK &ge;70 &middot; TIU &ge;74 &middot; TKP &ge;84</b>. Hasilnya langsung keluar di halaman ini: skor per subtes, estimasi skor SKD penuh (dari 550), 5 topik terlemah, dan pembahasan soal yang salah.</p>
+  <p class="muted">Jangan kosongkan soal apa pun &mdash; di CAT tidak ada pengurangan nilai. Kerjakan jujur, kunci jawaban tidak ditampilkan sebelum lo submit.</p>
+  <button class="btn" onclick="startQuiz()">Mulai &mdash; 55 menit</button>
+  ${last?`<button class="btn ghost" onclick="showResult()">Lihat hasil terakhir lo</button><p class="small">Hasil terakhir: ${esc(last.summaryLine||"")}</p>`:""}
+  </div>
+  <div class="card"><h2>Kenapa 55 menit?</h2><p class="muted">Diagnostik ini pemetaan, bukan simulasi CAT penuh 110 soal. Soal figural bergambar (penalaran matriks) belum masuk di sini &mdash; TIU memakai silogisme, induktif, analitis, numerik, dan deret. Simulasi penuh disiapkan terpisah.</p></div>`;
+}
+function startQuiz(){
+  startedAt=Date.now(); remaining=TOTAL_TIME; answers={}; submitted=false;
+  renderQuiz();
+  timerId=setInterval(()=>{ remaining--; const el=$("#tleft"); if(el) el.textContent=fmt(remaining);
+    const bar=$("#tbar"); if(bar) bar.style.width=((TOTAL_TIME-remaining)/TOTAL_TIME*100)+"%";
+    if(remaining<=300) $("#timerbox")?.classList.add("low");
+    if(remaining<=0){ clearInterval(timerId); submitQuiz(true); }
+  },1000);
+}
+function renderQuiz(){
+  let h=`<div class="timer" id="timerbox"><span>Sisa waktu</span><b id="tleft">${fmt(remaining)}</b><span class="small" style="color:#cbd5e1" id="tcount"></span></div><div class="prog"><i id="tbar"></i></div>`;
+  let cur="";
+  for(const q of DATA.questions){
+    const sec=sectionOf(q.n);
+    if(sec!==cur){ cur=sec; h+=`<div class="sec">${sec==="TWK"?"TWK — Tes Wawasan Kebangsaan":sec==="TIU"?"TIU — Tes Intelegensia Umum":"TKP — Tes Karakteristik Pribadi"}</div>`; }
+    h+=`<div class="card q"><div class="stem">${q.n}. ${esc(q.stem)}</div>`;
+    for(const [k,v] of Object.entries(q.options)){
+      h+=`<button class="opt ${answers[q.n]===k?"sel":""}" onclick="pick(${q.n},'${k}',this)"><b>${k}.</b>${esc(v)}</button>`;
+    }
+    h+=`</div>`;
+  }
+  h+=`<div class="card"><p id="unans"></p><button class="btn" onclick="submitQuiz(false)">Kirim jawaban &amp; lihat hasil</button>
+  <p class="small">Waktu pengerjaan dan skor lo tercatat di halaman hasil &mdash; salin ringkasannya dan kirim ke Babu biar gue bedah 5 kelemahan lo.</p></div>`;
+  $("#app").innerHTML=h; updateCount();
+}
+function pick(n,k,el){
+  answers[n]=k;
+  el.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+  el.classList.add("sel"); updateCount();
+}
+function updateCount(){
+  const done=Object.keys(answers).length;
+  const el=$("#tcount"); if(el) el.textContent=done+"/60 terjawab";
+  const u=$("#unans"); if(u) u.textContent = done<60 ? `Baru ${done} dari 60 soal terjawab. ${60-done} soal belum dijawab.` : "Semua 60 soal sudah terjawab. Gas kirim.";
+}
+function submitQuiz(auto){
+  if(submitted) return;
+  const done=Object.keys(answers).length;
+  if(!auto && done<60 && !confirm(`Masih ada ${60-done} soal belum dijawab. Tetap kirim? (Soal kosong = 0)`)) return;
+  submitted=true; clearInterval(timerId);
+  const elapsed = startedAt? Math.round((Date.now()-startedAt)/1000):0;
+  const sc=scoreAll();
+  const est={TWK:Math.round(sc.TWK.score*SCALE.TWK),TIU:Math.round(sc.TIU.score*SCALE.TIU),TKP:Math.round(sc.TKP.score*SCALE.TKP)};
+  est.total=est.TWK+est.TIU+est.TKP;
+  const topics=topicBreakdown(sc);
+  const weakest=topics.slice(0,5);
+  const summaryLine=`TWK ${sc.TWK.score}/100, TIU ${sc.TIU.score}/100, TKP ${sc.TKP.score}/100, Total ${sc.total}/300, Waktu ${fmt(elapsed)}`;
+  result={sc,est,elapsed,topics,summaryLine,auto,at:new Date().toISOString()};
+  localStorage.setItem("skd-diag-result", JSON.stringify(result));
+  showResult();
+}
+function showResult(){
+  if(!result){ result=JSON.parse(localStorage.getItem("skd-diag-result")||"null"); if(!result){renderStart();return;} }
+  const {sc,est,elapsed,topics}=result;
+  const verdict=(s,t)=> s>=t?`<span class="ok">LOLOS TARGET</span>`:`<span class="bad">DI BAWAH TARGET</span>`;
+  const estVerdict = (est.TWK>=PASS.TWK && est.TIU>=PASS.TIU && est.TKP>=PASS.TKP)
+    ? `<span class="ok">Estimasi SKD: lolos passing grade (TWK &ge;65, TIU &ge;80, TKP &ge;166)</span>`
+    : `<span class="bad">Estimasi SKD: belum lolos passing grade di semua subtes</span>`;
+  let h=`<div class="card"><span class="badge">Hasil Diagnostik Minggu 1</span>
+  <h1>Hasil lo</h1>
+  <p><b>Waktu pengerjaan: ${fmt(elapsed)}</b> dari 55 menit ${result.auto?"(waktu habis, otomatis terkirim)":""}</p>
+  <div class="score">${sc.total}<span style="font-size:20px;color:var(--muted)"> / 300</span></div>
+  <div class="grid">
+    <div class="cell"><span class="muted">TWK</span><b>${sc.TWK.score}</b>/100<br>${sc.TWK.correct} benar<br>${verdict(sc.TWK.score,TARGETS.TWK)}</div>
+    <div class="cell"><span class="muted">TIU</span><b>${sc.TIU.score}</b>/100<br>${sc.TIU.correct} benar<br>${verdict(sc.TIU.score,TARGETS.TIU)}</div>
+    <div class="cell"><span class="muted">TKP</span><b>${sc.TKP.score}</b>/100<br>rata-rata ${(sc.TKP.score/20).toFixed(2)}/soal<br>${verdict(sc.TKP.score,TARGETS.TKP)}</div>
+  </div>
+  <p><b>Estimasi skor SKD penuh (110 soal, maks 550): ${est.total}</b> &mdash; TWK ${est.TWK}, TIU ${est.TIU}, TKP ${est.TKP}.<br>${estVerdict}<br><span class="small">Estimasi ini skala proporsional dari diagnostik 60 soal; target latihan rencana: total 425+.</span></p></div>`;
+
+  h+=`<div class="card"><h2>5 topik terlemah lo</h2><table><tr><th>Topik</th><th>Subtes</th><th>Skor</th></tr>`;
+  for(const t of result.topics.slice(0,5)) h+=`<tr><td>${esc(t.topic)}</td><td>${t.sec}</td><td>${t.got}/${t.max} (${t.pct}%)</td></tr>`;
+  h+=`</table><p class="small">Ini daftar yang Babu pakai buat susun fokus belajar Minggu 2. Kirim ringkasan di bawah ke Babu.</p></div>`;
+
+  h+=`<div class="card"><h2>Pembahasan soal yang salah / bukan nilai 5</h2>`;
+  let wrong=0;
+  for(const q of DATA.questions){
+    const a=answers[q.n] ?? JSON.parse(localStorage.getItem("skd-diag-answers")||"{}")[q.n];
+    // answers in-memory only; if reloaded, wrong list unavailable for that session
+    if(a===undefined) continue;
+    const sec=sectionOf(q.n);
+    let correct=null, note="";
+    if(sec==="TWK"){ correct=DATA.twkKey[q.n]; if(a===correct) continue; }
+    else if(sec==="TIU"){ correct=DATA.tiuKey[q.n]; note=DATA.tiuExpl[q.n]||""; if(a===correct) continue; }
+    else { const vals=DATA.tkpKey[q.n]; const best=Object.entries(vals).sort((x,y)=>y[1]-x[1])[0][0]; correct=best; if(vals[a]===5) continue; note=`Jawaban lo bernilai ${vals[a]||0}/5. Jawaban terbaik: ${best}.`; }
+    wrong++;
+    h+=`<div class="wrong"><b>${q.n}. ${esc(q.stem)}</b><br>Jawaban lo: <b>${a}</b> &middot; Jawaban benar: <b>${correct}</b>${note?`<br><span class="small">${esc(note)}</span>`:""}</div>`;
+  }
+  if(wrong===0) h+=`<p>Semua soal yang lo jawab sudah benar / bernilai 5. Mantap.</p>`;
+  h+=`</div>`;
+
+  const copyText=`Diagnostik SKD Minggu 1 — Spasysol\n${result.summaryLine}\nEstimasi SKD penuh: ${est.total}/550 (TWK ${est.TWK}, TIU ${est.TIU}, TKP ${est.TKP})\n5 topik terlemah: ${result.topics.slice(0,5).map(t=>t.topic+" "+t.pct+"%").join(", ")}`;
+  h+=`<div class="card"><h2>Kirim hasil ke Babu</h2>
+  <textarea readonly id="copybox">${esc(copyText)}</textarea>
+  <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('copybox').value).then(()=>alert('Ringkasan disalin. Tempel di chat ke Babu.'))">Salin ringkasan hasil</button>
+  <button class="btn ghost" onclick="localStorage.removeItem('skd-diag-result');answers={};renderStart()">Kerjakan ulang dari awal</button></div>`;
+  $("#app").innerHTML=h;
+  window.scrollTo(0,0);
+}
+// keep answers for reload-safe review
+const _pick=pick; pick=function(n,k,el){ _pick(n,k,el); localStorage.setItem("skd-diag-answers", JSON.stringify(answers)); };
+renderStart();
+</script>
+</body>
+</html>
